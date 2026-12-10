@@ -50,8 +50,8 @@ def predict():
 
         if company not in company_cars or name not in company_cars[company]:
             return jsonify({"error": "Please choose a valid car company and model."}), 400
-        if year < 1995 or year > 2024:
-            return jsonify({"error": "Year must be between 1995 and 2024."}), 400
+        if year not in years:
+            return jsonify({"error": "Please choose a manufacturing year available in the dataset."}), 400
         if fuel_type not in fuel_types:
             return jsonify({"error": "Please choose a valid fuel type."}), 400
 
