@@ -24,6 +24,14 @@ Car-Price-Prediction/
     └── style.css
 ```
 
+## Deploy the live web app
+
+GitHub Pages cannot run the Flask/Python prediction backend. This repository includes a Render Blueprint (`render.yaml`) and a Gunicorn production server configuration. Use the button below to create the live Flask service on Render:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Riddhi07z/Car-Price-Prediction)
+
+After approving the Blueprint in Render, wait for the first deployment to finish. Render will provide the public `onrender.com` URL for the working predictor.
+
 ## Run the project locally
 1. Install Python 3.10 or later.
 2. Clone this repository:
