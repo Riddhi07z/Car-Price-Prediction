@@ -222,15 +222,15 @@ function getResaleIndicator(price) {
     return {
       type: 'high',
       icon: 'bi-graph-up-arrow',
-      title: '⬆ High Resale Value',
-      desc: 'This vehicle is expected to retain its market value well.',
+      title: 'Higher Price Band',
+      desc: 'The model estimate falls in the higher price band used by this interface.',
     };
   }
   return {
     type: 'low',
     icon: 'bi-graph-down-arrow',
-    title: '⬇ Moderate Resale Value',
-    desc: 'Resale value may depreciate faster with age and usage.',
+    title: 'Lower Price Band',
+    desc: 'The model estimate falls in the lower price band used by this interface.',
   };
 }
 
