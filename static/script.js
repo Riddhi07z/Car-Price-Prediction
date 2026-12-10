@@ -178,7 +178,7 @@ function showResult(price, payload) {
   countUp(0, price, 1600, priceValue);
 
   // Human-readable sub-label
-  priceSub.textContent = \`≈ \${formatINR(price)} Indian Rupees\`;
+  priceSub.textContent = `≈ ${formatINR(price)} Indian Rupees`;
 
   // Insights
   buildInsights(price, payload);
@@ -243,46 +243,46 @@ function buildInsights(price, payload) {
   const items = [
     {
       label: 'Category',
-      value: \`<i class="bi \${cat.icon}"></i> \${cat.label}\`,
+      value: `<i class="bi ${cat.icon}"></i> ${cat.label}`,
       cls: cat.cls,
     },
     {
       label: 'Vehicle Age',
-      value: \`<i class="bi bi-calendar2-week"></i> \${age} yr\${age !== 1 ? 's' : ''}\`,
+      value: `<i class="bi bi-calendar2-week"></i> ${age} yr${age !== 1 ? 's' : ''}`,
       cls: '',
     },
     {
       label: 'Odometer',
-      value: \`<i class="bi bi-speedometer2"></i> \${kmsK}k km\`,
+      value: `<i class="bi bi-speedometer2"></i> ${kmsK}k km`,
       cls: '',
     },
     {
       label: 'Fuel Type',
-      value: \`<i class="bi bi-fuel-pump-fill"></i> \${payload.fuel_type}\`,
+      value: `<i class="bi bi-fuel-pump-fill"></i> ${payload.fuel_type}`,
       cls: '',
     },
   ];
 
-  insightsGrid.innerHTML = items.map(item => \`
+  insightsGrid.innerHTML = items.map(item => `
     <div class="insight-item">
-      <span class="insight-label">\${item.label}</span>
-      <span class="insight-value \${item.cls}">\${item.value}</span>
+      <span class="insight-label">${item.label}</span>
+      <span class="insight-value ${item.cls}">${item.value}</span>
     </div>
-  \`).join('');
+  `).join('');
 }
 
 // ── Build Market Indicator ────────────────────────────────
 function buildMarketIndicator(price) {
   const ind = getResaleIndicator(price);
-  marketIndicator.innerHTML = \`
-    <div class="market-icon \${ind.type}">
-      <i class="bi \${ind.icon}"></i>
+  marketIndicator.innerHTML = `
+    <div class="market-icon ${ind.type}">
+      <i class="bi ${ind.icon}"></i>
     </div>
     <div class="market-text">
-      <strong>\${ind.title}</strong>
-      <small>\${ind.desc}</small>
+      <strong>${ind.title}</strong>
+      <small>${ind.desc}</small>
     </div>
-  \`;
+  `;
 }
 
 // ── Toast Notifications ───────────────────────────────────
@@ -301,7 +301,7 @@ function showToast(type, title, message) {
 
   toastTitle.textContent = title;
   toastBody.textContent  = message;
-  toastIcon.className    = \`bi \${config.icon} me-2\`;
+  toastIcon.className    = `bi ${config.icon} me-2`;
   toastIcon.style.color  = config.color;
   toastHeader.style.background = config.bg;
 
@@ -311,10 +311,10 @@ function showToast(type, title, message) {
 
 // ── Format as Indian currency words ──────────────────────
 function formatINR(price) {
-  if (price >= 10000000) return \`\${(price / 10000000).toFixed(2)} Crore\`;
-  if (price >= 100000)   return \`\${(price / 100000).toFixed(2)} Lakh\`;
-  if (price >= 1000)     return \`\${(price / 1000).toFixed(1)} Thousand\`;
-  return \`\${price}\`;
+  if (price >= 10000000) return `${(price / 10000000).toFixed(2)} Crore`;
+  if (price >= 100000)   return `${(price / 100000).toFixed(2)} Lakh`;
+  if (price >= 1000)     return `${(price / 1000).toFixed(1)} Thousand`;
+  return `${price}`;
 }
 
 // ── Scroll-reveal for cards ───────────────────────────────
