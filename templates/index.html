@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Car Price Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ░░ ANIMATED BACKGROUND ░░ -->
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+
+<!-- ░░ NAVBAR ░░ -->
+<nav class="navbar-glass">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="brand-icon"><i class="bi bi-car-front-fill"></i></span>
+      <span class="brand-text">CarAI</span>
+    </div>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#predict">Predict</a>
+      <a href="#how">How it Works</a>
+    </div>
+    <div class="nav-badge">
+      <i class="bi bi-stars"></i> ML Powered
+    </div>
+  </div>
+</nav>
+
+<!-- ░░ HERO SECTION ░░ -->
+<section id="hero" class="hero-section">
+  <div class="hero-content">
+    <div class="hero-tag">
+      <i class="bi bi-cpu-fill"></i>
+      <span>Powered by Machine Learning</span>
+    </div>
+    <h1 class="hero-title">
+      AI Car Price<br /><span class="gradient-text">Predictor</span>
+    </h1>
+    <p class="hero-subtitle">
+      Predict your vehicle's market value instantly using advanced<br />
+      Linear Regression trained on real-world Indian car data.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-chip"><i class="bi bi-database-fill"></i> 816 Cars Trained</div>
+      <div class="stat-chip"><i class="bi bi-buildings-fill"></i> 25 Brands</div>
+      <div class="stat-chip"><i class="bi bi-calendar-check-fill"></i> 1995–2019</div>
+    </div>
+    <a href="#predict" class="cta-btn">
+      <i class="bi bi-lightning-charge-fill"></i>
+      Predict My Car's Price
+      <span class="btn-arrow"><i class="bi bi-arrow-down"></i></span>
+    </a>
+  </div>
+
+  <!-- Floating car illustration -->
+  <div class="hero-illustration">
+    <div class="car-glow"></div>
+    <svg class="car-svg" viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg">
+      <!-- Road -->
+      <rect x="0" y="230" width="520" height="50" rx="4" fill="url(#roadGrad)" opacity="0.4"/>
+      <rect x="60" y="252" width="80" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+      <rect x="220" y="252" width="80" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+      <rect x="380" y="252" width="80" height="6" rx="3" fill="rgba(255,255,255,0.3)"/>
+
+      <!-- Car body -->
+      <rect x="60" y="155" width="400" height="80" rx="16" fill="url(#bodyGrad)"/>
+      <!-- Cabin -->
+      <path d="M140 155 Q180 95 240 90 L320 90 Q380 95 400 155 Z" fill="url(#cabinGrad)"/>
+      <!-- Windows -->
+      <path d="M165 150 Q190 108 235 103 L275 103 Q275 150 265 150 Z" fill="rgba(147,210,255,0.6)" rx="4"/>
+      <path d="M275 103 L315 103 Q340 108 355 150 L275 150 Z" fill="rgba(147,210,255,0.6)" rx="4"/>
+      <!-- Window divider -->
+      <line x1="275" y1="103" x2="275" y2="150" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+
+      <!-- Headlights -->
+      <rect x="62" y="170" width="40" height="18" rx="9" fill="url(#headlightGrad)"/>
+      <rect x="420" y="170" width="40" height="18" rx="9" fill="#ff4d4d" opacity="0.9"/>
+
+      <!-- Wheels -->
+      <circle cx="160" cy="235" r="36" fill="url(#wheelGrad)"/>
+      <circle cx="160" cy="235" r="20" fill="#1a1a2e"/>
+      <circle cx="160" cy="235" r="8"  fill="url(#hubGrad)"/>
+      <circle cx="380" cy="235" r="36" fill="url(#wheelGrad)"/>
+      <circle cx="380" cy="235" r="20" fill="#1a1a2e"/>
+      <circle cx="380" cy="235" r="8"  fill="url(#hubGrad)"/>
+
+      <!-- Wheel spokes -->
+      <line x1="160" y1="215" x2="160" y2="255" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+      <line x1="140" y1="235" x2="180" y2="235" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+      <line x1="146" y1="221" x2="174" y2="249" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+      <line x1="174" y1="221" x2="146" y2="249" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+      <line x1="380" y1="215" x2="380" y2="255" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+      <line x1="360" y1="235" x2="400" y2="235" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+      <line x1="366" y1="221" x2="394" y2="249" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+      <line x1="394" y1="221" x2="366" y2="249" stroke="rgba(255,255,255,0.4)" stroke-width="3"/>
+
+      <!-- Door handle -->
+      <rect x="225" y="185" width="30" height="6" rx="3" fill="rgba(255,255,255,0.5)"/>
+      <rect x="300" y="185" width="30" height="6" rx="3" fill="rgba(255,255,255,0.5)"/>
+
+      <!-- Headlight beam -->
+      <path d="M62 175 L10 160 L10 190 Z" fill="url(#beamGrad)" opacity="0.5"/>
+
+      <defs>
+        <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#6c63ff"/>
+          <stop offset="100%" stop-color="#3d35b5"/>
+        </linearGradient>
+        <linearGradient id="cabinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8b83ff"/>
+          <stop offset="100%" stop-color="#6c63ff"/>
+        </linearGradient>
+        <linearGradient id="wheelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4a4a6a"/>
+          <stop offset="100%" stop-color="#2a2a4a"/>
+        </linearGradient>
+        <linearGradient id="hubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a78bfa"/>
+          <stop offset="100%" stop-color="#6c63ff"/>
+        </linearGradient>
+        <linearGradient id="headlightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffd700"/>
+          <stop offset="100%" stop-color="#fff"/>
+        </linearGradient>
+        <linearGradient id="beamGrad" x1="100%" y1="50%" x2="0%" y2="50%">
+          <stop offset="0%" stop-color="#ffd700"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+        <linearGradient id="roadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2a2a4a"/>
+          <stop offset="100%" stop-color="#1a1a2e"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Floating data chips around the car -->
+    <div class="float-chip chip-top-left"><i class="bi bi-graph-up-arrow"></i> Market Value</div>
+    <div class="float-chip chip-top-right"><i class="bi bi-shield-check-fill"></i> 96% Accuracy</div>
+    <div class="float-chip chip-bottom"><i class="bi bi-clock-history"></i> Instant Results</div>
+  </div>
+</section>
+
+<!-- ░░ HOW IT WORKS ░░ -->
+<section id="how" class="how-section">
+  <div class="section-header">
+    <span class="section-tag">The Process</span>
+    <h2>How It Works</h2>
+    <p>Three simple steps to know your car's true market value</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-icon"><i class="bi bi-input-cursor-text"></i></div>
+      <div class="step-num">01</div>
+      <h3>Enter Details</h3>
+      <p>Fill in your car's company, model, year, fuel type, and kilometers driven.</p>
+    </div>
+    <div class="step-connector"><i class="bi bi-arrow-right"></i></div>
+    <div class="step-card">
+      <div class="step-icon"><i class="bi bi-cpu"></i></div>
+      <div class="step-num">02</div>
+      <h3>AI Analysis</h3>
+      <p>Our Linear Regression model trained on 800+ real car listings analyses your input.</p>
+    </div>
+    <div class="step-connector"><i class="bi bi-arrow-right"></i></div>
+    <div class="step-card">
+      <div class="step-icon"><i class="bi bi-currency-rupee"></i></div>
+      <div class="step-num">03</div>
+      <h3>Get Price</h3>
+      <p>Receive an instant market price estimate with category insights and resale indicators.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ PREDICTION FORM ░░ -->
+<section id="predict" class="predict-section">
+  <div class="section-header">
+    <span class="section-tag">Price Prediction</span>
+    <h2>Predict Your Car's Value</h2>
+    <p>Fill in the details below for an AI-powered estimate</p>
+  </div>
+
+  <div class="predict-wrapper">
+    <!-- Form Card -->
+    <div class="form-glass-card">
+      <form id="predictForm" novalidate>
+
+        <!-- Company -->
+        <div class="form-group-custom">
+          <label class="form-label-custom">
+            <i class="bi bi-building"></i> Car Company
+          </label>
+          <div class="select-wrapper">
+            <select id="companySelect" class="input-custom" required>
+              <option value="">Select a company…</option>
+              {% for company in companies %}
+              <option value="{{ company }}">{{ company }}</option>
+              {% endfor %}
+            </select>
+            <i class="bi bi-chevron-down select-arrow"></i>
+          </div>
+          <div class="invalid-msg">Please select a company.</div>
+        </div>
+
+        <!-- Car Name (dynamically filtered) -->
+        <div class="form-group-custom">
+          <label class="form-label-custom">
+            <i class="bi bi-car-front"></i> Car Model
+          </label>
+          <div class="select-wrapper">
+            <select id="nameSelect" class="input-custom" required disabled>
+              <option value="">First select a company…</option>
+            </select>
+            <i class="bi bi-chevron-down select-arrow"></i>
+          </div>
+          <div class="invalid-msg">Please select a car model.</div>
+        </div>
+
+        <!-- Year -->
+        <div class="form-group-custom">
+          <label class="form-label-custom">
+            <i class="bi bi-calendar3"></i> Manufacturing Year
+          </label>
+          <div class="select-wrapper">
+            <select id="yearSelect" class="input-custom" required>
+              <option value="">Select year…</option>
+              {% for year in years %}
+              <option value="{{ year }}">{{ year }}</option>
+              {% endfor %}
+            </select>
+            <i class="bi bi-chevron-down select-arrow"></i>
+          </div>
+          <div class="invalid-msg">Please select a year.</div>
+        </div>
+
+        <!-- Fuel Type -->
+        <div class="form-group-custom">
+          <label class="form-label-custom">
+            <i class="bi bi-fuel-pump-fill"></i> Fuel Type
+          </label>
+          <div class="fuel-pills" id="fuelPills">
+            {% for fuel in fuel_types %}
+            <button type="button" class="fuel-pill" data-fuel="{{ fuel }}">
+              {% if fuel == 'Petrol' %}<i class="bi bi-droplet-fill"></i>
+              {% elif fuel == 'Diesel' %}<i class="bi bi-cloud-fill"></i>
+              {% else %}<i class="bi bi-fire"></i>{% endif %}
+              {{ fuel }}
+            </button>
+            {% endfor %}
+          </div>
+          <input type="hidden" id="fuelInput" required />
+          <div class="invalid-msg" id="fuelMsg">Please select a fuel type.</div>
+        </div>
+
+        <!-- KMs Driven -->
+        <div class="form-group-custom">
+          <label class="form-label-custom">
+            <i class="bi bi-speedometer2"></i> Kilometers Driven
+          </label>
+          <div class="input-icon-wrapper">
+            <input
+              type="number"
+              id="kmsInput"
+              class="input-custom"
+              placeholder="e.g. 35000"
+              min="0"
+              max="999999"
+              required
+            />
+            <span class="input-unit">km</span>
+          </div>
+          <div class="invalid-msg" id="kmsMsg">Please enter kilometers driven (0 – 999,999).</div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-text">
+            <i class="bi bi-lightning-charge-fill"></i>
+            Predict Price
+          </span>
+          <span class="btn-loading d-none">
+            <span class="spinner-custom"></span>
+            Analysing your vehicle…
+          </span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Result Card -->
+    <div class="result-card d-none" id="resultCard">
+      <div class="result-header">
+        <div class="result-icon-wrap">
+          <i class="bi bi-stars"></i>
+        </div>
+        <p class="result-label">Estimated Market Price</p>
+        <div class="price-display">
+          <span class="rupee-sign">₹</span>
+          <span class="price-value" id="priceValue">0</span>
+        </div>
+        <p class="price-sub" id="priceSub"></p>
+      </div>
+
+      <div class="insights-grid" id="insightsGrid">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="market-indicator" id="marketIndicator">
+        <!-- populated by JS -->
+      </div>
+
+      <button class="reset-btn" id="resetBtn">
+        <i class="bi bi-arrow-clockwise"></i> Predict Another Car
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <i class="bi bi-car-front-fill"></i> CarAI
+    </div>
+    <p class="footer-note">
+      Built with Flask &amp; Scikit-learn · Linear Regression on 816 real car listings
+    </p>
+    <div class="footer-badges">
+      <span class="f-badge"><i class="bi bi-python"></i> Python</span>
+      <span class="f-badge"><i class="bi bi-cpu"></i> Scikit-learn</span>
+      <span class="f-badge"><i class="bi bi-bootstrap-fill"></i> Bootstrap 5</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="liveToast" class="toast" role="alert">
+    <div class="toast-header-custom" id="toastHeader">
+      <i class="bi bi-exclamation-circle-fill me-2" id="toastIcon"></i>
+      <strong id="toastTitle">Notice</strong>
+      <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="toast"></button>
+    </div>
+    <div class="toast-body" id="toastBody"></div>
+  </div>
+</div>
+
+<!-- Data for JS -->
+<script>
+  const COMPANY_CARS = {{ company_cars | tojson }};
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
