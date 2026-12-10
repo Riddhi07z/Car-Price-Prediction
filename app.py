@@ -1,32 +1,28 @@
 from flask import Flask, render_template, request, jsonify
-import pickle
-import pandas as pd
-import numpy as np
 import os
+import pickle
+
+import pandas as pd
 
 app = Flask(__name__)
 
-# ── Load model & dataset ──────────────────────────────────────────────────────
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-with open(os.path.join(BASE_DIR, "LinearRegressionModel.pkl"), "rb") as f:
-    model = pickle.load(f)
+# Load the trained model and cleaned car dataset.
+with open(os.path.join(BASE_DIR, "LinearRegressionModel.pkl"), "rb") as model_file:
+    model = pickle.load(model_file)
 
 df = pd.read_csv(os.path.join(BASE_DIR, "Cleaned_Car_data.csv"))
 
-# ── Build dropdown data ───────────────────────────────────────────────────────
-companies = sorted(df["company"].unique().tolist())
-
-company_cars: dict[str, list[str]] = {}
-for company in companies:
-    cars = sorted(df[df["company"] == company]["name"].unique().tolist())
-    company_cars[company] = cars
-
-years = sorted(df["year"].unique().tolist(), reverse=True)
-fuel_types = sorted(df["fuel_type"].unique().tolist())
+companies = sorted(df["company"].dropna().unique().tolist())
+company_cars = {
+    company: sorted(df.loc[df["company"] == company, "name"].dropna().unique().tolist())
+    for company in companies
+}
+years = sorted(df["year"].dropna().unique().tolist(), reverse=True)
+fuel_types = sorted(df["fuel_type"].dropna().unique().tolist())
 
 
-# ── Routes ────────────────────────────────────────────────────────────────────
 @app.route("/")
 def index():
     return render_template(
@@ -41,45 +37,47 @@ def index():
 @app.route("/predict", methods=["POST"])
 def predict():
     try:
-        data = request.get_json(force=True)
+        data = request.get_json(silent=True) or {}
 
-        company   = data.get("company", "").strip()
-        name      = data.get("name", "").strip()
-        year      = int(data.get("year", 0))
-        fuel_type = data.get("fuel_type", "").strip()
-        kms_driven = int(data.get("kms_driven", 0))
+        company = str(data.get("company", "")).strip()
+        name = str(data.get("name", "")).strip()
+        fuel_type = str(data.get("fuel_type", "")).strip()
+        year = int(data.get("year", 0))
+        kms_driven = int(data.get("kms_driven", -1))
 
-        # Validate
-        if not all([company, name, year, fuel_type, kms_driven]):
-            return jsonify({"error": "All fields are required."}), 400
-        if kms_driven < 0:
-            return jsonify({"error": "Kilometers driven cannot be negative."}), 400
+        if not all([company, name, fuel_type]) or year <= 0 or kms_driven < 0:
+            return jsonify({"error": "Please provide valid values for all fields."}), 400
+
+        if company not in company_cars or name not in company_cars[company]:
+            return jsonify({"error": "Please choose a valid car company and model."}), 400
         if year < 1995 or year > 2024:
             return jsonify({"error": "Year must be between 1995 and 2024."}), 400
+        if fuel_type not in fuel_types:
+            return jsonify({"error": "Please choose a valid fuel type."}), 400
 
-        input_df = pd.DataFrame(
-            [{"name": name, "company": company, "year": year,
-              "kms_driven": kms_driven, "fuel_type": fuel_type}]
-        )
+        input_df = pd.DataFrame([{
+            "name": name,
+            "company": company,
+            "year": year,
+            "kms_driven": kms_driven,
+            "fuel_type": fuel_type,
+        }])
 
-        price = float(model.predict(input_df)[0])
-        price = max(0, round(price))
-
+        price = max(0, round(float(model.predict(input_df)[0])))
         return jsonify({"price": price})
 
-    except ValueError as ve:
-        return jsonify({"error": f"Invalid input: {ve}"}), 400
-    except Exception as e:
-        app.logger.error(f"Prediction error: {e}")
+    except (TypeError, ValueError):
+        return jsonify({"error": "Please enter valid numeric values."}), 400
+    except Exception:
+        app.logger.exception("Prediction failed")
         return jsonify({"error": "Prediction failed. Please try again."}), 500
 
 
 @app.route("/cars/<company>")
 def get_cars(company):
-    """Return car names for a given company (used as a fallback API)."""
-    cars = company_cars.get(company, [])
-    return jsonify({"cars": cars})
+    return jsonify({"cars": company_cars.get(company, [])})
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    # Local development only; use a production WSGI server when deploying.
+    app.run(debug=False, host="127.0.0.1", port=5000)
