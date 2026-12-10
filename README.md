@@ -1,36 +1,59 @@
 # Car Price Prediction System
 
-A machine-learning web application that predicts an estimated used-car price from user-provided car details.
+A Flask web application that estimates the selling price of a used car using a trained Linear Regression model.
 
-## Tech stack
+## Technology stack
 - Python
 - Flask
 - Pandas and NumPy
 - Scikit-learn
 - HTML, CSS and JavaScript
+- Bootstrap 5
 
-## Complete source code
-The complete runnable project (Flask app, trained model, cleaned dataset, HTML template, CSS, JavaScript and requirements file) is included in **`CarPricePredictor_Project.zip`**. Download the ZIP from this repository and extract it before running the application.
+## Repository structure
+```text
+Car-Price-Prediction/
+├── app.py
+├── Cleaned_Car_data.csv
+├── LinearRegressionModel.pkl
+├── requirements.txt
+├── templates/
+│   └── index.html
+└── static/
+    ├── script.js
+    └── style.css
+```
 
-## Run locally
+## Run the project locally
 1. Install Python 3.10 or later.
-2. Download and extract `CarPricePredictor_Project.zip`.
-3. Open the extracted `CarPricePredictor` folder in a terminal.
-4. Create and activate a virtual environment (recommended).
-5. Install dependencies:
+2. Clone this repository:
+   ```bash
+   git clone https://github.com/Riddhi07z/Car-Price-Prediction.git
+   cd Car-Price-Prediction
+   ```
+3. (Recommended) Create and activate a virtual environment.
+4. Install the dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-6. Start the Flask app:
+5. Start the application:
    ```bash
    python app.py
    ```
-7. Open `http://127.0.0.1:5000` in your browser.
+6. Open `http://127.0.0.1:5000` in your browser.
 
 ## How it works
-The Flask application loads the trained Linear Regression model and cleaned car dataset. The web interface collects car details and sends them to the prediction endpoint, which returns an estimated price.
+- The application loads the trained model from `LinearRegressionModel.pkl`.
+- It reads the cleaned car dataset from `Cleaned_Car_data.csv`.
+- The web form collects the company, car model, manufacturing year, fuel type and kilometres driven.
+- The Flask `/predict` endpoint passes the submitted values to the model and returns an estimated price.
 
-## Important notes
-- The `.pkl` model file is loaded by the application. Only load pickle files from sources you trust.
-- This repository is an academic/demo project. The estimate is not a guaranteed market price.
-- Run the Flask development server locally; do not expose it as a production service without adding production-grade deployment and security configuration.
+## Main routes
+- `/` — displays the prediction interface.
+- `/predict` — accepts a JSON prediction request using POST.
+- `/cars/<company>` — returns the available car models for a company.
+
+## Notes
+- This is an academic demonstration. Predictions are estimates, not guaranteed market values.
+- The model is stored as a Python pickle file. Only load pickle files from sources you trust.
+- The included Flask server is for local development. Use a production WSGI server and suitable security configuration before public deployment.
